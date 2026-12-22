@@ -33,13 +33,13 @@ export default function FileDrop({ accept, onLoaded, hint }: { accept: string; o
       onDragOver={(e) => { e.preventDefault(); setOver(true); }}
       onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); handle(e.dataTransfer.files[0]); }}
-      className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center text-sm transition ${over ? "border-navy bg-navy/5" : "border-gray-300 hover:border-navy"}`}
+      className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center text-sm transition ${over ? "border-accent bg-accent/5" : "border-line hover:border-accent"}`}
     >
       <input ref={ref} type="file" accept={accept} className="hidden" onChange={(e) => handle(e.target.files?.[0])} />
       <div className="text-2xl">⬆️</div>
-      <div className="font-medium text-gray-800">{busy ? "Reading file…" : "Drop a file here or click to upload"}</div>
-      <div className="text-xs text-gray-500">{hint}</div>
-      {msg && <div className="mt-2 text-xs text-navy">{msg}</div>}
+      <div className="font-medium text-ink2">{busy ? "Reading file…" : "Drop a file here or click to upload"}</div>
+      <div className="text-xs text-ink3">{hint}</div>
+      {msg && <div className="mt-2 text-xs text-ink">{msg}</div>}
     </div>
   );
 }

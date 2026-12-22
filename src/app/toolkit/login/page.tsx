@@ -21,11 +21,11 @@ function LoginForm() {
   return (
     <form onSubmit={submit} className="card w-full max-w-sm space-y-4 p-6">
       <div>
-        <h1 className="text-xl font-bold text-navy">Consultant toolkit</h1>
-        <p className="text-sm text-gray-600">Private area for the firm&apos;s team.</p>
+        <h1 className="text-xl font-semibold tracking-tight text-ink">Consultant toolkit</h1>
+        <p className="text-sm text-ink2">Private area for the firm&apos;s team.</p>
       </div>
       <input className="input" type="password" autoFocus placeholder="Team password" value={password} onChange={(e) => setPassword(e.target.value)} />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-crit">{error}</p>}
       <button className="btn w-full" disabled={loading || !password}>{loading ? "Checking…" : "Log in"}</button>
     </form>
   );

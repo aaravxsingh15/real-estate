@@ -14,7 +14,7 @@ export default function OutputPanel({ output, loading, error, empty }: { output:
   return (
     <div className="card min-h-[420px] p-6">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-bold text-navy">Summary</h2>
+        <h2 className="font-semibold tracking-tight text-ink">Summary</h2>
         {output && !loading && (
           <div className="flex gap-2">
             <button onClick={copy} className="btn-outline px-3 py-1 text-xs">Copy</button>
@@ -23,12 +23,12 @@ export default function OutputPanel({ output, loading, error, empty }: { output:
           </div>
         )}
       </div>
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-lg bg-crit/10 p-3 text-sm text-crit">{error}</p>}
       {!output && !error && (
-        <p className="text-sm text-gray-500">{loading ? "Reading and summarising… this can take 20–60 seconds for long documents." : empty}</p>
+        <p className="text-sm text-ink3">{loading ? "Reading and summarising… this can take 20–60 seconds for long documents." : empty}</p>
       )}
       {output && <Markdown text={output} />}
-      {loading && output && <span className="inline-block h-4 w-2 animate-pulse bg-navy align-middle" />}
+      {loading && output && <span className="inline-block h-4 w-2 animate-pulse bg-accent align-middle" />}
     </div>
   );
 }

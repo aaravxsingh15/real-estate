@@ -105,8 +105,8 @@ export default function DeckPage() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <div className="card space-y-4 p-6">
         <div>
-          <h1 className="text-xl font-bold text-navy">PPT maker</h1>
-          <p className="text-sm text-gray-600">
+          <h1 className="text-xl font-semibold tracking-tight text-ink">PPT maker</h1>
+          <p className="text-sm text-ink2">
             {ai === false
               ? "AI is off: write notes with '# Slide title' lines and bullets underneath; we'll lay them out."
               : "Describe the deck in plain words — AI writes the slides, you review, then download the .pptx."}
@@ -138,15 +138,15 @@ export default function DeckPage() {
           />
         </div>
 
-        <details className="rounded-lg border border-gray-200 p-3" open>
-          <summary className="cursor-pointer text-sm font-semibold text-navy">Add a location comparison slide (optional)</summary>
+        <details className="rounded-lg border border-line p-3" open>
+          <summary className="cursor-pointer text-sm font-semibold text-ink">Add a location comparison slide (optional)</summary>
           <div className="mt-3 space-y-3">
             <div className="flex flex-wrap gap-1.5">
               {LOCALITIES.map((l) => (
                 <span
                   key={l.id}
                   onClick={() => setPicked((p) => (p.includes(l.id) ? p.filter((x) => x !== l.id) : [...p, l.id]))}
-                  className={`chip ${picked.includes(l.id) ? "border-navy bg-navy text-white" : "border-gray-300 text-gray-700 hover:border-navy"}`}
+                  className={`chip ${picked.includes(l.id) ? "border-ink bg-ink text-bg" : "border-line text-ink2 hover:border-accent"}`}
                 >
                   {l.name.split(" (")[0]}
                 </span>
@@ -168,7 +168,7 @@ export default function DeckPage() {
             <input type="range" min={4} max={15} value={slideCount} onChange={(e) => setSlideCount(Number(e.target.value))} className="w-full" />
           </div>
         )}
-        {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+        {error && <p className="rounded-lg bg-crit/10 p-3 text-sm text-crit">{error}</p>}
         <button className="btn w-full" disabled={loading || (!notes.trim() && !picked.length)} onClick={generate}>
           {loading ? "Writing slides… (up to a minute)" : "Generate slides"}
         </button>
@@ -176,34 +176,34 @@ export default function DeckPage() {
 
       <div className="card p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-bold text-navy">Preview {deck && `· ${deck.slides.length + 1} slides`}</h2>
+          <h2 className="font-semibold tracking-tight text-ink">Preview {deck && `· ${deck.slides.length + 1} slides`}</h2>
           {deck && (
             <button className="btn" onClick={() => buildPptx(deck, clientName, (deck.title || "deck").replace(/[^\w\- ]+/g, "").slice(0, 60))}>
               ⬇ Download .pptx
             </button>
           )}
         </div>
-        {!deck && <p className="text-sm text-gray-500">Your slides will appear here. You can edit text before downloading.</p>}
+        {!deck && <p className="text-sm text-ink3">Your slides will appear here. You can edit text before downloading.</p>}
         {deck && (
           <div className="space-y-3">
-            <div className="rounded-lg bg-navy p-4 text-white">
-              <input className="w-full bg-transparent text-lg font-bold outline-none" value={deck.title} onChange={(e) => setDeck({ ...deck, title: e.target.value })} />
-              <input className="w-full bg-transparent text-sm text-gray-300 outline-none" value={deck.subtitle} onChange={(e) => setDeck({ ...deck, subtitle: e.target.value })} />
+            <div className="rounded-lg bg-bg3 p-4 text-ink border border-line">
+              <input className="w-full bg-transparent text-lg font-semibold tracking-tight outline-none" value={deck.title} onChange={(e) => setDeck({ ...deck, title: e.target.value })} />
+              <input className="w-full bg-transparent text-sm text-ink2 outline-none" value={deck.subtitle} onChange={(e) => setDeck({ ...deck, subtitle: e.target.value })} />
             </div>
             {deck.slides.map((s, i) => (
-              <div key={i} className="rounded-lg border border-gray-200 p-4">
+              <div key={i} className="rounded-lg border border-line p-4">
                 <div className="mb-1 flex items-center justify-between gap-2">
-                  <input className="flex-1 font-semibold text-navy outline-none" value={s.title} onChange={(e) => updateSlide(i, { title: e.target.value })} />
-                  <span className="text-[10px] uppercase text-gray-400">{s.layout}</span>
-                  <button className="text-xs text-red-500" onClick={() => setDeck({ ...deck, slides: deck.slides.filter((_, j) => j !== i) })}>Remove</button>
+                  <input className="flex-1 font-semibold text-ink outline-none" value={s.title} onChange={(e) => updateSlide(i, { title: e.target.value })} />
+                  <span className="mono-label text-[10px]">{s.layout}</span>
+                  <button className="text-xs text-crit" onClick={() => setDeck({ ...deck, slides: deck.slides.filter((_, j) => j !== i) })}>Remove</button>
                 </div>
                 {s.layout === "table" ? (
                   <table className="w-full text-xs">
-                    <thead><tr>{s.table.headers.map((h) => <th key={h} className="border bg-gray-50 px-1 py-0.5 text-left">{h}</th>)}</tr></thead>
+                    <thead><tr>{s.table.headers.map((h) => <th key={h} className="border bg-bg3 px-1 py-0.5 text-left">{h}</th>)}</tr></thead>
                     <tbody>{s.table.rows.map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci} className="border px-1 py-0.5">{c}</td>)}</tr>)}</tbody>
                   </table>
                 ) : s.layout === "stats" ? (
-                  <div className="flex flex-wrap gap-2 text-xs">{s.stats.map((st) => <span key={st.label} className="rounded bg-gray-100 px-2 py-1"><b>{st.value}</b> {st.label}</span>)}</div>
+                  <div className="flex flex-wrap gap-2 text-xs">{s.stats.map((st) => <span key={st.label} className="rounded bg-bg3 px-2 py-1"><b>{st.value}</b> {st.label}</span>)}</div>
                 ) : null}
                 {s.layout === "two-column" ? (
                   <div className="grid grid-cols-2 gap-2 text-xs">
@@ -213,7 +213,7 @@ export default function DeckPage() {
                 ) : (
                   s.bullets.length > 0 && (
                     <textarea
-                      className="mt-1 w-full resize-y rounded border border-gray-100 p-1 text-xs outline-none focus:border-gray-300"
+                      className="mt-1 w-full resize-y rounded border border-line p-1 text-xs outline-none focus:border-line"
                       rows={Math.max(2, s.bullets.length)}
                       value={s.bullets.join("\n")}
                       onChange={(e) => updateSlide(i, { bullets: e.target.value.split("\n") })}

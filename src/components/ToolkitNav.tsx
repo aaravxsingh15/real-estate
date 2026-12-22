@@ -26,20 +26,20 @@ export default function ToolkitNav() {
 
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <nav className="flex flex-wrap gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-gray-200">
+      <nav className="flex flex-wrap gap-1 rounded-xl bg-bg2 p-1 ring-1 ring-line">
         {LINKS.map(([href, label]) => (
-          <Link key={href} href={href} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${path === href ? "bg-navy text-white" : "text-gray-700 hover:bg-gray-100"}`}>
+          <Link key={href} href={href} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${path === href ? "bg-ink text-bg" : "text-ink2 hover:bg-bg2/5"}`}>
             {label}
           </Link>
         ))}
       </nav>
       <div className="flex items-center gap-3 text-xs">
         {status && (
-          <span className={`rounded-full px-2.5 py-1 font-medium ${status.ai ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}>
+          <span className={`rounded-full px-2.5 py-1 font-medium ${status.ai ? "bg-ok/10 text-ok font-mono" : "bg-warn/10 text-warn"}`}>
             {status.ai ? `AI on · ${status.model}` : "AI off · offline summaries"}
           </span>
         )}
-        <button onClick={logout} className="text-gray-500 hover:text-navy">Log out</button>
+        <button onClick={logout} className="text-ink3 hover:text-ink">Log out</button>
       </div>
     </div>
   );

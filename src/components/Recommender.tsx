@@ -60,7 +60,7 @@ export default function Recommender() {
           />
           <div className="mt-2 flex items-center gap-3">
             <button type="button" className="btn-outline" onClick={autofill} disabled={!brief.trim()}>✨ Auto-fill from text</button>
-            {autoMsg && <span className="text-xs text-gray-600">{autoMsg}</span>}
+            {autoMsg && <span className="text-xs text-ink2">{autoMsg}</span>}
           </div>
         </div>
 
@@ -81,12 +81,12 @@ export default function Recommender() {
           <div>
             <label className="label">Monthly rent budget (₹)</label>
             <input className="input" type="number" min={1000} step={1000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} />
-            <p className="mt-1 text-xs text-gray-500">{formatINR(budget)} per month</p>
+            <p className="mt-1 text-xs text-ink3">{formatINR(budget)} per month</p>
           </div>
           <div>
             <label className="label">Area required (sq ft)</label>
             <input className="input" type="number" min={100} step={100} value={area} onChange={(e) => setArea(Number(e.target.value))} />
-            <p className="mt-1 text-xs text-gray-500">Typical for this format: {bt.typicalArea.toLocaleString("en-IN")} sq ft</p>
+            <p className="mt-1 text-xs text-ink3">Typical for this format: {bt.typicalArea.toLocaleString("en-IN")} sq ft</p>
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export default function Recommender() {
               <span
                 key={p.id}
                 onClick={() => toggle(priorities, p.id, setPriorities)}
-                className={`chip ${priorities.includes(p.id) ? "border-navy bg-navy text-white" : "border-gray-300 bg-white text-gray-700 hover:border-navy"}`}
+                className={`chip ${priorities.includes(p.id) ? "border-ink bg-ink text-bg" : "border-line bg-bg2 text-ink2 hover:border-accent"}`}
               >
                 {p.label}
               </span>
@@ -112,7 +112,7 @@ export default function Recommender() {
               <span
                 key={z}
                 onClick={() => toggle(zones, z, setZones)}
-                className={`chip ${zones.includes(z) ? "border-gold bg-gold text-white" : "border-gray-300 bg-white text-gray-700 hover:border-gold"}`}
+                className={`chip ${zones.includes(z) ? "border-accent bg-accent text-[#03201f]" : "border-line bg-bg2 text-ink2 hover:border-accent"}`}
               >
                 {z}
               </span>
@@ -127,8 +127,8 @@ export default function Recommender() {
         <section id="results" className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="text-2xl font-bold text-navy">Top locations for you</h2>
-              <p className="text-sm text-gray-600">
+              <h2 className="text-2xl font-semibold tracking-tight text-ink">Top locations for you</h2>
+              <p className="text-sm text-ink2">
                 {result.businessType.label} · {result.input.areaSqft.toLocaleString("en-IN")} sq ft · budget {formatINR(result.input.monthlyBudget)}/month
                 {result.detectedKeywords.length > 0 && <> · keywords understood: <em>{result.detectedKeywords.join(", ")}</em></>}
               </p>
@@ -140,25 +140,25 @@ export default function Recommender() {
           <div className="grid gap-4 md:grid-cols-2">
             {result.recommendations.map((r, i) => (
               <article key={r.locality.id} className="card overflow-hidden">
-                <div className="flex items-start justify-between gap-3 border-b border-gray-100 p-5">
+                <div className="flex items-start justify-between gap-3 border-b border-line p-5">
                   <div>
-                    <div className="text-xs font-semibold uppercase tracking-wide text-gold">#{i + 1} · {r.locality.zone} Lucknow</div>
-                    <h3 className="text-lg font-bold text-navy">{r.locality.name}</h3>
-                    <p className="mt-1 text-sm text-gray-600">{r.locality.description}</p>
+                    <div className="eyebrow text-[11px]">#{i + 1} · {r.locality.zone} Lucknow</div>
+                    <h3 className="text-lg font-semibold tracking-tight text-ink">{r.locality.name}</h3>
+                    <p className="mt-1 text-sm text-ink2">{r.locality.description}</p>
                   </div>
                   <div className="shrink-0 text-center">
-                    <div className="grid h-16 w-16 place-items-center rounded-full border-4 border-navy text-xl font-bold text-navy">{Math.round(r.score)}</div>
-                    <div className="mt-1 text-[10px] uppercase text-gray-500">Match</div>
+                    <div className="grid h-16 w-16 place-items-center rounded-full border-2 border-accent text-xl font-semibold text-ink">{Math.round(r.score)}</div>
+                    <div className="mt-1 mono-label text-[10px]">Match</div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3 p-5 text-sm">
                   <div>
-                    <div className="text-xs text-gray-500">Est. monthly rent</div>
+                    <div className="text-xs text-ink3">Est. monthly rent</div>
                     <div className="font-semibold">{formatINR(r.estMonthlyRent.low)} – {formatINR(r.estMonthlyRent.high)}</div>
-                    <div className="text-xs text-gray-500">~₹{r.rentPerSqft}/sq ft/month</div>
+                    <div className="text-xs text-ink3">~₹{r.rentPerSqft}/sq ft/month</div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500">Max area in your budget</div>
+                    <div className="text-xs text-ink3">Max area in your budget</div>
                     <div className="font-semibold">{r.maxAreaInBudget.toLocaleString("en-IN")} sq ft</div>
                   </div>
                   <div className="col-span-2 space-y-1.5">
@@ -168,30 +168,30 @@ export default function Recommender() {
                       ["Keyword match", r.breakdown.keywordMatch],
                     ].map(([label, v]) => (
                       <div key={label as string} className="flex items-center gap-2 text-xs">
-                        <span className="w-24 text-gray-600">{label}</span>
-                        <div className="h-2 flex-1 rounded-full bg-gray-100">
-                          <div className="h-2 rounded-full bg-navy" style={{ width: `${v}%` }} />
+                        <span className="w-24 text-ink2">{label}</span>
+                        <div className="h-2 flex-1 rounded-full bg-bg3">
+                          <div className="h-2 rounded-full bg-accent" style={{ width: `${v}%` }} />
                         </div>
                         <span className="w-8 text-right">{v}%</span>
                       </div>
                     ))}
                   </div>
                   {r.reasons.length > 0 && (
-                    <ul className="col-span-2 space-y-1 text-xs text-green-800">
+                    <ul className="col-span-2 space-y-1 text-xs text-ok">
                       {r.reasons.map((x) => <li key={x}>✓ {x}</li>)}
                     </ul>
                   )}
                   {r.cautions.length > 0 && (
-                    <ul className="col-span-2 space-y-1 text-xs text-amber-700">
+                    <ul className="col-span-2 space-y-1 text-xs text-warn">
                       {r.cautions.map((x) => <li key={x}>⚠ {x}</li>)}
                     </ul>
                   )}
-                  <div className="col-span-2 text-xs text-gray-500">Near: {r.locality.landmarks.join(" · ")}</div>
+                  <div className="col-span-2 text-xs text-ink3">Near: {r.locality.landmarks.join(" · ")}</div>
                 </div>
               </article>
             ))}
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-ink3">
             Rents and area scores are indicative estimates for initial shortlisting only. Our consultants verify availability, actual rents and footfall on the ground before any recommendation is finalised.
           </p>
 
@@ -235,13 +235,13 @@ function EnquiryForm({ result }: { result: RecommendResult }) {
   const waNumber = BRAND.phone.replace(/\D/g, "");
 
   if (state === "done")
-    return <div className="card border-green-200 bg-green-50 p-6 text-sm text-green-800">Thank you! Our team will contact you shortly with verified options for {shortlist}.</div>;
+    return <div className="card border-ok/30 bg-ok/5 p-6 text-sm text-ok">Thank you! Our team will contact you shortly with verified options for {shortlist}.</div>;
 
   return (
     <form onSubmit={submit} className="card space-y-4 p-6">
       <div>
-        <h3 className="text-lg font-bold text-navy">Talk to a consultant</h3>
-        <p className="text-sm text-gray-600">Get site visits, verified rents and negotiation support for your shortlist.</p>
+        <h3 className="text-lg font-semibold tracking-tight text-ink">Talk to a consultant</h3>
+        <p className="text-sm text-ink2">Get site visits, verified rents and negotiation support for your shortlist.</p>
       </div>
       <div className="grid gap-3 md:grid-cols-2">
         <input className="input" required placeholder="Your name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -250,7 +250,7 @@ function EnquiryForm({ result }: { result: RecommendResult }) {
         <input className="input" type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
       </div>
       <textarea className="input" placeholder="Anything else we should know?" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
-      {state === "error" && <p className="text-sm text-red-600">{err}</p>}
+      {state === "error" && <p className="text-sm text-crit">{err}</p>}
       <div className="flex flex-wrap gap-3">
         <button className="btn" disabled={state === "sending" || !(form.phone || form.email)}>
           {state === "sending" ? "Sending…" : "Request a callback"}

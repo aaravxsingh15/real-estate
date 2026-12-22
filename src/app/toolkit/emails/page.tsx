@@ -14,8 +14,8 @@ export default function EmailsPage() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       <div className="card space-y-4 p-6">
         <div>
-          <h1 className="text-xl font-bold text-navy">Email summary</h1>
-          <p className="text-sm text-gray-600">Paste a long email or a whole thread (newest or oldest first — both work).</p>
+          <h1 className="text-xl font-semibold tracking-tight text-ink">Email summary</h1>
+          <p className="text-sm text-ink2">Paste a long email or a whole thread (newest or oldest first — both work).</p>
         </div>
         <textarea className="input min-h-72 text-xs" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste the email thread here" />
         <FileDrop accept=".eml,.txt,.md,.pdf,.docx" hint=".eml, .txt, PDF or Word" onLoaded={(x) => setText(x.text)} />

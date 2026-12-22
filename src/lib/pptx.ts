@@ -2,8 +2,8 @@
 import type { DeckSpec, Slide } from "./deck-types";
 import { BRAND } from "./brand";
 
-const NAVY = "0F2A44";
-const GOLD = "C8963E";
+const NAVY = "0B0D0E";
+const GOLD = "08777E";
 const INK = "1F2937";
 const LIGHT = "F3F4F6";
 
@@ -28,7 +28,7 @@ export async function buildPptx(deck: DeckSpec, clientName: string, fileName: st
   // Title slide
   const t = pptx.addSlide();
   t.background = { color: NAVY };
-  t.addShape("rect", { x: 0.6, y: 2.2, w: 0.12, h: 2.2, fill: { color: GOLD } });
+  t.addShape("rect", { x: 0.6, y: 2.2, w: 0.08, h: 2.2, fill: { color: "4CC9C2" } });
   t.addText(deck.title, { x: 0.95, y: 2.1, w: 11.5, h: 1.4, fontSize: 40, bold: true, color: "FFFFFF", fontFace: "Calibri" });
   t.addText(deck.subtitle, { x: 0.95, y: 3.5, w: 11.5, h: 0.8, fontSize: 20, color: "D1D5DB", fontFace: "Calibri" });
   t.addText(
@@ -36,7 +36,7 @@ export async function buildPptx(deck: DeckSpec, clientName: string, fileName: st
       { text: clientName ? `Prepared for ${clientName}` : "", options: { breakLine: true } },
       { text: `${BRAND.firm} · ${new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" })}` },
     ],
-    { x: 0.95, y: 5.6, w: 11.5, h: 0.9, fontSize: 14, color: GOLD, fontFace: "Calibri" },
+    { x: 0.95, y: 5.6, w: 11.5, h: 0.9, fontSize: 14, color: "4CC9C2", fontFace: "Calibri" },
   );
 
   for (const s of deck.slides) addContentSlide(pptx, s);

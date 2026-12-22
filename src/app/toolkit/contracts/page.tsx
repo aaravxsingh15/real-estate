@@ -18,8 +18,8 @@ export default function ContractsPage() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       <div className="card space-y-4 p-6">
         <div>
-          <h1 className="text-xl font-bold text-navy">Contract summary</h1>
-          <p className="text-sm text-gray-600">Leases, leave &amp; licence, LOIs, term sheets, sale / development agreements.</p>
+          <h1 className="text-xl font-semibold tracking-tight text-ink">Contract summary</h1>
+          <p className="text-sm text-ink2">Leases, leave &amp; licence, LOIs, term sheets, sale / development agreements.</p>
         </div>
         <FileDrop
           accept=".pdf,.docx,.txt,.md"
