@@ -151,11 +151,10 @@ export default function Home() {
           <div className="card flex flex-col items-center p-10 text-center">
             <div className="scale-[2]"><Logo /></div>
             <h3 className="mt-6 text-2xl font-semibold tracking-tight">{BRAND.firm} console</h3>
-            <p className="mt-2 max-w-[280px] text-sm text-ink2">Private to the team. Documents are processed for the summary and never stored.</p>
+            <p className="mt-2 max-w-[280px] text-sm text-ink2">Documents are processed for the summary and never stored.</p>
             <Link href="/toolkit" className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#03201f] transition hover:brightness-110">
               Open the console
             </Link>
-            <span className="mono-label mt-4">Team login required</span>
           </div>
         </div>
       </section>

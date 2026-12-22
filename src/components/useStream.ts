@@ -18,7 +18,6 @@ export function useStream(url: string) {
       setLoading(true);
       try {
         const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ac.signal });
-        if (res.status === 401) { window.location.href = "/toolkit/login"; return; }
         if (!res.ok || !res.body) { setError((await res.text()) || `Request failed (${res.status})`); return; }
         const reader = res.body.getReader();
         const dec = new TextDecoder();

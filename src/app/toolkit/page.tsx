@@ -12,7 +12,7 @@ export default function ToolkitHome() {
     <div className="space-y-6">
       <div>
         <h1 className="headline text-[clamp(32px,3.5vw,48px)] text-ink">Consultant console.</h1>
-        <p className="text-sm text-ink2">Private tools for the team. Documents you upload are processed for the summary and are not stored by this app.</p>
+        <p className="text-sm text-ink2">Tools for the team. Documents you upload are processed for the summary and are not stored by this app.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {TOOLS.map((t) => (

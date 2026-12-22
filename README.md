@@ -17,7 +17,7 @@ The model scores 20 Lucknow micro-markets and returns a ranked, explained shortl
 
 **Edit the data**: `src/data/localities.ts`. The rents and scores in it are *indicative starting values only*. Replace them with the firm's real numbers (recent deals, broker quotes, footfall counts); the model picks the new values up automatically.
 
-### 2. Private: Consultant Toolkit (`/toolkit`, password protected)
+### 2. Consultant Toolkit (`/toolkit`)
 - **Contract summary**: upload a PDF, Word or text lease/LOI/agreement. You get key commercial terms (rent, deposit, escalation, lock-in, CAM, stamp duty…), obligations, ranked red flags with negotiation positions, missing clauses and next steps.
 - **Email summary**: paste a thread. You get a TL;DR, decisions, action items with owners, open questions and a ready-to-send reply in the tone you pick.
 - **PPT maker**: notes plus an optional location comparison become a branded `.pptx` deck. You can edit the slides in the browser before downloading.
@@ -26,7 +26,7 @@ With `ANTHROPIC_API_KEY` set, summaries and decks are written by Claude. Without
 
 ## Deploy on Vercel
 1. Import this GitHub repo in Vercel (framework: Next.js, no settings to change).
-2. Add the environment variables from `.env.example`. At minimum set `ADMIN_PASSWORD`; add `ANTHROPIC_API_KEY` for AI features (get a key at https://platform.claude.com).
+2. Add the environment variables from `.env.example`. All are optional; add `ANTHROPIC_API_KEY` for AI features (get a key at https://platform.claude.com).
 3. Deploy. Changing env vars requires a redeploy.
 
 ## Run locally
